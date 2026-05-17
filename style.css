@@ -1,0 +1,22 @@
+
+.success-message {
+    animation: slideInUp 0.5s ease;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#smartWhatsappForm input:focus,
+#smartWhatsappForm select:focus,
+#smartWhatsappForm textarea:focus {
+    border-color: #c44343 !important;
+    box-shadow: 0 0 10px rgba(37, 211, 102, 0.3);
+}

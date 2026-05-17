@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M&M.code</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #000000 0%, #000000 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f1cc9;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2559bbc9;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23667eea" width="1200" height="600"/><circle fill="%23FFD700" opacity="0.2" cx="200" cy="150" r="250"/><circle fill="%23764ba2" opacity="0.2" cx="1000" cy="450" r="200"/></svg>');
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.6rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #000000, #000000);
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.6s both;
+            box-shadow: 0 15px 40px rgba(59, 202, 221, 0.486);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(147, 107, 255, 0.6);
+        }
+
+        /* Discount Badge */
+        .discount-badge {
+            position: fixed;
+            top: 120px;
+            right: 2rem;
+            background: linear-gradient(45deg, #FF4757, #FF6B6B);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 15px 40px rgba(255,71,87,0.4);
+            animation: pulse 2s infinite;
+            z-index: 1001;
+            text-align: center;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 120px 0 80px;
+            background: #d3d3d3b0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 5.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3.5rem 2.5rem;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            border-top: 5px solid #667eea;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 5rem;
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        /* WhatsApp Direct Section */
+        .whatsapp-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #022b46 0%, #028172 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        .whatsapp-section h2 {
+            font-size: 3.5rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            color: #FFD700;
+        }
+
+        .whatsapp-form-container {
+            background: rgba(255,255,255,0.15);
+            padding: 4rem;
+            border-radius: 30px;
+            backdrop-filter: blur(20px);
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.2);
+        }
+
+        .whatsapp-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .whatsapp-form-grid input,
+        .whatsapp-form-grid select,
+        .whatsapp-form-grid textarea {
+            padding: 1.5rem;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-family: inherit;
+            background: rgba(255,255,255,0.95);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-form-grid textarea {
+            grid-column: 1 / -1;
+            resize: vertical;
+            height: 120px;
+        }
+
+        .whatsapp-form-grid input:focus,
+        .whatsapp-form-grid select:focus,
+        .whatsapp-form-grid textarea:focus {
+            outline: none;
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+        }
+
+        .mega-whatsapp-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #25D366, #128C7E, #25D366);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 2rem;
+            font-weight: 800;
+            box-shadow: 0 25px 70px rgba(37,211,102,0.6);
+            transition: all 0.4s;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            animation: megaPulse 2s infinite;
+            text-align: center;
+        }
+
+        .mega-whatsapp-btn:hover {
+            transform: translateY(-12px) scale(1.05);
+            box-shadow: 0 40px 100px rgba(37,211,102,0.8);
+        }
+
+        .mega-whatsapp-btn:active {
+            transform: translateY(-5px);
+        }
+
+        #messagePreview {
+            margin-top: 3rem;
+            padding: 2.5rem;
+            background: rgba(37,211,102,0.2);
+            border-radius: 25px;
+            display: none;
+            border: 3px solid rgba(37,211,102,0.5);
+        }
+
+        #previewText {
+            background: rgba(255,255,255,0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            font-family: inherit;
+            white-space: pre-wrap;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background: #030303;
+            color: white;
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes megaPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links { 
+                display: none; 
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background: rgba(102,126,234,0.98);
+                flex-direction: column;
+                width: 100%;
+                padding: 2rem;
+            }
+            .nav-links.active { display: flex; }
+
+            .hero-content h1 { font-size: 3rem; }
+            .hero-content p { font-size: 1.3rem; }
+
+            .discount-badge {
+                position: static;
+                margin: 2rem auto;
+                display: block;
+                width: 90%;
+                text-align: center;
+            }
+
+            .whatsapp-form-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .whatsapp-form-container {
+                padding: 2rem;
+                margin: 0 1rem;
+            }
+
+            .mega-whatsapp-btn {
+                font-size: 1.5rem;
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">M&M</div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#contact">اطلب مشروعك</a></li>
+            </ul>
+            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>M&M</h1>
+            <p>مواقع بجودة عالمية | ألعاب وتطبيقات ويب | بأقل الأسعار في السوق</p>
+            <a href="#contact" class="cta-button">🚀 اطلب مشروعك الآن</a>
+        </div>
+    </section>
+
+    <!-- Discount Badge -->
+    <div class="discount-badge">
+        🔥 عرض الافتتاح: خصم 50% لأول 10 أيام فقط! 🔥
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">خدماتنا المتميزة</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-globe service-icon"></i>
+                    <h3>مواقع إلكترونية</h3>
+                    <p>مواقع احترافية بأحدث التقنيات HTML5، CSS3، JavaScript بأقل الأسعار مع ضمان السرعة والأمان</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-gamepad service-icon"></i>
+                    <h3>ألعاب ويب</h3>
+                    <p>ألعاب تفاعلية ممتعة بتقنيات حديثة تعمل على جميع الأجهزة بجودة عالية وسعر تنافسي</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-mobile-alt service-icon"></i>
+                    <h3>تطبيقات ويب</h3>
+                    <p>تطبيقات ويب PWA متطورة تدعم جميع الأجهزة بأداء فائق السرعة وتجربة مستخدم مثالية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Direct Section -->
+    <section id="contact" class="whatsapp-section">
+        <div class="container">
+            <h2><i class="fab fa-whatsapp" style="font-size: 4rem; color: #FFD700; margin-left: 20px;"></i>اطلب مشروعك في ثواني!</h2>
+            
+            <div class="whatsapp-form-container">
+                <div style="text-align: center; margin-bottom: 2.5rem;">
+                    <h3 style="font-size: 2rem; color: #000000; margin-bottom: 1rem;">📋 املأ البيانات واضغط "ابدأ المشروع"</h3>
+                    <p style="font-size: 1.3rem;">سيصلك الرد خلال ساعات!</p>
+                </div>
+                
+                <form id="whatsappDirectForm">
+                    <div class="whatsapp-form-grid">
+                        <input type="text" id="clientName" placeholder="👤 الاسم الكامل" required>
+                        <input type="tel" id="clientPhone" placeholder="📱 رقم الواتساب" required>
+                        
+                        <select id="serviceType" required>
+                            <option value="">🎯 نوع المشروع</option>
+                            <option value="website">🌐 موقع إلكتروني</option>
+                            <option value="game">🎮 لعبة ويب</option>
+                            <option value="app">📱 تطبيق ويب</option>
+                            <option value="design">🎨 تصميم جرافيك</option>
+                            <option value="other">❓ مشروع آخر</option>
+                        </select>
+                        
+                        <textarea id="projectDetails" placeholder="💼 وصف المشروع بالتفصيل... (مهم)" required></textarea>
+                    </div>
+                    
+                    <a href="#" id="whatsappDirectBtn" class="mega-whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i>
+                        🚀 ابدأ مشروعك الآن - خصم 50% مضمون!
+                    </a>
+                </form>
+                
+                <div id="messagePreview">
+                    <h4 style="color: 
+                    #c40a0a; margin-bottom: 1.5rem; text-align: center;">
+                        📱 الرسالة جاهزة للإرسال لرقمك:
+                    </h4>
+                    <div id="previewText"></div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 4rem;">
+                <p style="font-size: 1.5rem;">
+                    📞 أو اتصل مباشرة: 
+                    <a href="https://wa.me/201276360777" style="color: #000000; font-weight: bold; font-size: 2rem;">
+                        01276360777
+                    </a>
+                </p>
+                <a href="https://wa.me/201000279516" style="color: #000000; font-weight: bold; font-size: 2rem;">
+                         01000279516        -         OR
+                <p style="font-size: 1.2rem; opacity: 0.9;"></p>
+                <a href="mailto:moazandmohamedmm@gmail.com" style="display: inline-block; padding: 10px 20px; background-color: #000000; color: white; text-decoration: none; border-radius: 5px; font-family: sans-serif;">
+    أرسل لي رسالة إلكترونية
+</a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p style="font-size: 1.2rem;">&copy; 2026 M&M - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        document.querySelector('.menu-toggle').addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // WhatsApp Direct Button - الفكرة الجديدة!
+        document.getElementById('whatsappDirectBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // جمع البيانات
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value.replace(/[^0-9+]/g, '');
+            const service = document.getElementById('serviceType').value;
+            const details = document.getElementById('projectDetails').value;
+            
+            // التحقق
+            if (!name || !phone || !service || !details) {
+                alert('⚠️ يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            // رموز الخدمات
+            const serviceEmojis = {
+                'website': '🌐 موقع إلكتروني',
+                'game': '🎮 لعبة ويب',
+                'app': '📱 تطبيق ويب',
+                'design': '🎨 تصميم جرافيك',
+                'other': '❓ مشروع آخر'
+            };
+            
+            // الرسالة الكاملة لرقمك 01276360777
+            const whatsappMessage = `🎯 *مشروع جديد فوري من M&M* 🎯
+
+⏰ ${new Date().toLocaleString('ar-EG')}
+
+👤 *العميل:* ${name}
+📱 *رقم الواتساب:* wa.me/${phone}
+🎯 *المشروع:* ${serviceEmojis[service]}
+
+💼 *التفاصيل:*
+${details}
+
+💰 *خصم 50% متاح الآن!*
+🔗 *تواصل مع العميل فوراً:* https://wa.me/${phone}`;
+
+            // عرض المعاينة
+            document.getElementById('previewText').textContent = whatsappMessage;
+            document.getElementById('messagePreview').style.display = 'block';
+            
+            // فتح الواتساب لرقمك بعد ثانية
+            setTimeout(() => {
+                window.open(`https://wa.me/201276360777?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+            }, 1500);
+        });
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelector('.hero').style.transform = `translateY(${scrolled * 0.3}px)`;
+        });
+
+        // Auto-hide discount badge on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                document.querySelector('.discount-badge').style.opacity = '0';
+            } else {
+                document.querySelector('.discount-badge').style.opacity = '1';
+            }
+        });
+    </script>
+</body>
+</html>
